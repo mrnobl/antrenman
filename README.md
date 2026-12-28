@@ -1,0 +1,2 @@
+# antrenman
+Antrenman uygulamasi
