@@ -292,9 +292,9 @@ const bWU2=()=>[...bWU(),bHiz()];
 const bTEST=t=>({t,k:'test',out:false,not:'Test sonucunu kaydet: 20 dk ortalama nabız ve mesafe. Dinlenmiş gel, aynı bisiklet ve aynı koşulları kullan; sonraki testte karşılaştır.',ex:[],
  steps:[bSt('Isınma',10,'Z2','85-95','Rahat başla, son 3 dk biraz hızlan','Oturarak','3-4'),bRp(3,bSt('Hızlanma',.5,'Z3','100-110','Kısa yüklenme, bacakları uyandır'),bTop(1.5)),bTop(5,'Teste hazırlan, su iç'),bSt('20 dk test',20,'T','85-95','Eşit ve en yüksek sürdürülebilir çaba. İlk 5 dk biraz geride başla, son 5 dk her şeyini ver.','Oturarak','6-8'),bCD(10)]});
 /* ---- Haftalık döngü: haftada 3 antrenman günü, her gün önce bisiklet sonra salon ----
-   1. gün: sert sürüş (eşik / VO2max aralığı ya da yokuş, haftalar arası dönüşümlü) + Salon A (bacak + core)
-   2. gün: kadans günü (yüksek kadans drili) + Salon C (tek bacak, kalça + core)
-   3. gün: uzun sürüş (4, 8, 12. hafta test) + Salon B (üst gövde + core)
+   1. gün: sert sürüş (eşik / VO2max aralığı ya da yokuş, haftalar arası dönüşümlü) + Salon İtiş (leg press, göğüs, omuz, ön bacak, triceps + core)
+   2. gün: kadans günü (yüksek kadans drili) + Salon Çekiş (Romanian deadlift, lat pulldown, kablo row, leg curl, biceps + core)
+   3. gün: uzun sürüş (4, 8, 12. hafta test) + Salon Tüm vücut (squat, bench, row, kalça, face pull + core)
    Diğer 4 gün dinlenme. Varsayılan günler Pt / Ça / Cu. */
 const bHafif=w=>w==4||w==8||w==12;
 const bKad=(n,a,b,c)=>bRp(n,bSt('Yüksek kadans drili',a,'Z2',c||'105-110','Kalça selede sabit, sekme yok; sekme başlarsa kadansı biraz düşür','Oturarak','2-3'),bTop(b,'Normal kadansa dön (85-90)'));
@@ -340,23 +340,22 @@ function bRide(w,slot){const R=(k,rt,steps,not)=>({k,rt,steps,not:not||''});
  const[m,n,a]={1:[45],2:[55],3:[65],5:[60],6:[65],7:[75,2,10],9:[70,2,10],10:[80,2,10],11:[90,3,10]}[w],ext=n?bRp(n,bSt('Tempo',a,'Z3','85-95','Kısa cümleler; eşit çaba','Oturarak','5-6'),bSt('Aerobik sürüş',5,'Z2','85-95','Direnci bir kademe azalt','Oturarak','4')):null;
  return R('uzun',`Uzun sürüş: ${m} dk`+(n?` (içinde ${n} x ${a} dk tempo)`:''),bLong(m,ext,n?n*(a+5):0),'Uzun ve sakin: süre önemli, hız değil. 60 dk üstünde yanında su ve atıştırmalık olsun. Dış bisiklette de yapılabilir; salon bölümü sonra.')}
 function bGym(w,k){const b=w<=4?1:w<=8?2:w<=11?3:4,dl=w==4||w==8;
- const L={A:[['Goblet_Squat','Romanian_Deadlift','Leg_Press','Plank','Dead_Bug'],['Barbell_Squat','Romanian_Deadlift','Leg_Press','Plank','Dead_Bug'],['Squat_Jump','Barbell_Squat','Romanian_Deadlift','Plank','Dead_Bug'],['Goblet_Squat','Romanian_Deadlift','Plank','Dead_Bug']],
- B:[['Wide-Grip_Lat_Pulldown','Leverage_Chest_Press','Seated_Cable_Rows','Face_Pull','Side_Bridge'],['Wide-Grip_Lat_Pulldown','Dumbbell_Bench_Press','Seated_Cable_Rows','Face_Pull','Side_Bridge'],['Band_Assisted_Pull-Up','Dumbbell_Bench_Press','One-Arm_Dumbbell_Row','Face_Pull','Side_Bridge'],['Leverage_Chest_Press','Seated_Cable_Rows','Face_Pull','Side_Bridge']],
- C:[['Step_Up','Bulgarian_Split_Squat','Butt_Lift_Bridge','Band_Lateral_Walk','Pallof_Press'],['Bulgarian_Split_Squat','Barbell_Hip_Thrust','Step_Up','Band_Lateral_Walk','Pallof_Press'],['Step_Up','Bulgarian_Split_Squat','Barbell_Hip_Thrust','Band_Lateral_Walk','Pallof_Press'],['Butt_Lift_Bridge','Band_Lateral_Walk','Bird_Dog']]}[k][b-1];
- const heavy=['Goblet_Squat','Leg_Press','Barbell_Squat','Romanian_Deadlift','Barbell_Hip_Thrust','Bulgarian_Split_Squat','Step_Up','Butt_Lift_Bridge'],core=['Plank','Side_Bridge','Dead_Bug','Bird_Dog','Pallof_Press','Band_Lateral_Walk'],uni=['Bulgarian_Split_Squat','Step_Up'];
+ /* v7: temel makine ve serbest ağırlık hareketleri; itiş / çekiş / tüm vücut (bölge günü yok) */
+ const L={I:[['Leg_Press','Leverage_Chest_Press','Machine_Shoulder_Military_Press','Leg_Extensions','Triceps_Pushdown','Plank'],['Leg_Press','Leverage_Chest_Press','Machine_Shoulder_Military_Press','Leg_Extensions','Triceps_Pushdown','Plank'],['Leg_Press','Leverage_Chest_Press','Machine_Shoulder_Military_Press','Leg_Extensions','Triceps_Pushdown','Plank'],['Leg_Press','Leverage_Chest_Press','Machine_Shoulder_Military_Press','Plank']],
+ C:[['Romanian_Deadlift','Wide-Grip_Lat_Pulldown','Seated_Cable_Rows','Seated_Leg_Curl','Standing_Biceps_Cable_Curl','Dead_Bug'],['Romanian_Deadlift','Wide-Grip_Lat_Pulldown','Seated_Cable_Rows','Seated_Leg_Curl','Standing_Biceps_Cable_Curl','Dead_Bug'],['Romanian_Deadlift','Wide-Grip_Lat_Pulldown','Seated_Cable_Rows','Seated_Leg_Curl','Standing_Biceps_Cable_Curl','Dead_Bug'],['Romanian_Deadlift','Wide-Grip_Lat_Pulldown','Seated_Cable_Rows','Dead_Bug']],
+ T:[['Goblet_Squat','Dumbbell_Bench_Press','One-Arm_Dumbbell_Row','Butt_Lift_Bridge','Face_Pull','Side_Bridge'],['Goblet_Squat','Dumbbell_Bench_Press','One-Arm_Dumbbell_Row','Barbell_Hip_Thrust','Face_Pull','Side_Bridge'],['Goblet_Squat','Dumbbell_Bench_Press','One-Arm_Dumbbell_Row','Barbell_Hip_Thrust','Face_Pull','Side_Bridge'],['Goblet_Squat','Dumbbell_Bench_Press','One-Arm_Dumbbell_Row','Side_Bridge']]}[k][b-1];
+ const heavy=['Leg_Press','Goblet_Squat','Romanian_Deadlift','Barbell_Hip_Thrust','Butt_Lift_Bridge'],core=['Plank','Side_Bridge','Dead_Bug'],iso=['Leg_Extensions','Seated_Leg_Curl','Triceps_Pushdown','Standing_Biceps_Cable_Curl','Face_Pull'],uni=['One-Arm_Dumbbell_Row'];
  return L.map(id=>{let s,r,rest;
   if(core.includes(id)){s=2;rest=45;
-   r=id=='Plank'?['','20-30 sn','40-45 sn','45-60 sn','30 sn'][b]:id=='Side_Bridge'?['','20 sn/taraf','30 sn/taraf','40 sn/taraf','20 sn/taraf'][b]:id=='Band_Lateral_Walk'?'12 adım/taraf':b==1?'8/taraf':'10/taraf';
+   r=id=='Plank'?['','20-30 sn','40-45 sn','45-60 sn','30 sn'][b]:id=='Side_Bridge'?['','20 sn/taraf','30 sn/taraf','40 sn/taraf','20 sn/taraf'][b]:b==1?'8/taraf':'10/taraf';
    if(id=='Plank'&&b==1&&w>2)r='30-40 sn'}
-  else if(id=='Squat_Jump'){s=3;r='5';rest=120}
-  else if(heavy.includes(id)){if(b==1){s=w<=2?2:3;r=w<=2?'12':'12-15';rest=90}else if(b==2){s=3;r=w==5?'8':'6-8';rest=120}else if(b==3){s=3;r='4-6';rest=120}else{s=2;r='8';rest=90}
-   if(k=='C'&&b==3&&id=='Step_Up')r='5 patlayıcı'}
-  else{if(b==1){s=w<=2?2:3;r='12';rest=75}else if(b==2){s=3;r='8-10';rest=75}else if(b==3){s=3;r='6-8';rest=75}else{s=2;r='10';rest=60}
-   if(id=='Pushups')r=['','6-10','8-12','10-15','8'][b];if(id=='Standing_Calf_Raises'){r='15';rest=60}}
-  if(uni.includes(id))r+='/bacak';
+  else if(iso.includes(id)){s=b==1&&w<=2?2:b==4?2:3;r=['','12-15','10-12','10-12','12'][b];rest=60}
+  else if(heavy.includes(id)){if(b==1){s=w<=2?2:3;r=w<=2?'12':'12-15';rest=90}else if(b==2){s=3;r=w==5?'8':'6-8';rest=120}else if(b==3){s=3;r='5-6';rest=120}else{s=2;r='8';rest=90}}
+  else{if(b==1){s=w<=2?2:3;r='12';rest=75}else if(b==2){s=3;r='8-10';rest=90}else if(b==3){s=3;r='6-8';rest=90}else{s=2;r='10';rest=60}}
+  if(uni.includes(id))r+='/kol';
   if(dl)s=2;
   return{id,s:String(s),r,kg:'',rest:String(rest)}})}
-const bGymAd={A:'Salon A: bacak + core',B:'Salon B: üst gövde + core',C:'Salon C: tek bacak, kalça + core'};
+const bGymAd={I:'Salon itiş: bacak, göğüs, omuz',C:'Salon çekiş: arka bacak, sırt',T:'Salon tüm vücut: itiş + çekiş'};
 function bGymNot(w,k){const b=w<=4?1:w<=8?2:w<=11?3:4;
  let not=['','Teknik öğrenme haftaları: her sette 3-4 tekrar daha yapabilecek kadar hafif seç (RPE 6-7).','Ağır ama temiz: son tekrarda 1-2 tekrar yedek kalsın (RPE 8); ağırlığı küçük adımlarla artır.','Az tekrar, yüksek hız; ağır setlerde 2 tekrar yedek bırak.','Hafifletme: hafif tut, hiçbir sette zorlanma.'][b];
  if(w==4||w==8)not='Hafifletme: ağırlığı %10-20 düşür, set sayısı az, tükenme yok.';
@@ -364,7 +363,7 @@ function bGymNot(w,k){const b=w<=4?1:w<=8?2:w<=11?3:4;
 /* salon bölümü için tahmini süre (dk): set başına ~40 sn iş + dinlenme, hareket geçişi 1 dk */
 const bGymMin=ex=>Math.round(ex.reduce((a,e)=>a+(+e.s||0)*(40+(+e.rest||60))/60+1,0));
 const bREST={t:'Dinlenme',k:'dinlenme',out:false,not:'Uyum dinlenmede olur. İstersen 20-30 dk yürüyüş, esneme ya da köpük rulo.',steps:[],ex:[]};
-function bSess(w,slot){const r=bRide(w,slot),g='ACB'[slot],ex=bGym(w,g);
+function bSess(w,slot){const r=bRide(w,slot),g='ICT'[slot],ex=bGym(w,g);
  return{t:`${r.rt} + ${bGymAd[g]}`,rt:r.rt,k:r.k,out:false,not:`Önce bisiklet, sonra ${bGymAd[g]}. ${r.not} Salon: ${bGymNot(w,g)}`.replace(/\s+/g,' ').trim(),steps:r.steps,ex}}
 /* offs: haftanın 3 antrenman gününün haftabaşına göre sırası (0-6), varsayılan Pt / Ça / Cu */
 function bDefPlan(offs){const o=[...(offs&&offs.length==3?offs:[0,2,4])].sort((a,b)=>a-b),D=[];
@@ -387,6 +386,7 @@ const bLIB=()=>[
  {t:'Ramp testi',k:'test',not:'Her kademede direnci 1 artır. Pedalı çeviremeyince Bitir. Ulaştığın kademeyi ve en yüksek nabzı not et; sonraki testte karşılaştır.',steps:[...bWU(),...Array.from({length:10},(_,i)=>bSt('Ramp '+(i+1),1.5,['Z2','Z2','Z3','Z3','Z4','Z4','Z5','Z5','Z6','Z7'][i],i<8?'85-100':'80-95','Direnç '+(i+1)+'; kadansı koru','Oturarak',String(i+1))),bCD()]}];
 
 const bOldH5=[["srlsq",1,0],["1x3qkcn",1,-1],["bcm8g",1,1],["1x3qkcn",1,-1],["nijtqm",1,2],["1x3qkcn",1,-1],["1x3qkcn",1,-1],["3b4q1a",2,0],["1x3qkcn",2,-1],["6d995f",2,1],["1x3qkcn",2,-1],["twdjc2",2,2],["1x3qkcn",2,-1],["1x3qkcn",2,-1],["1oii8xh",3,0],["1x3qkcn",3,-1],["4q6dt",3,1],["1x3qkcn",3,-1],["7y5vdu",3,2],["1x3qkcn",3,-1],["1x3qkcn",3,-1],["10dxzb7",4,0],["1x3qkcn",4,-1],["148n19t",4,1],["1x3qkcn",4,-1],["1vgy7f4",4,2],["1x3qkcn",4,-1],["1x3qkcn",4,-1],["1sf4468",5,0],["1x3qkcn",5,-1],["1558h4i",5,1],["1x3qkcn",5,-1],["sfs2te",5,2],["1x3qkcn",5,-1],["1x3qkcn",5,-1],["1pexghw",6,0],["1x3qkcn",6,-1],["qfosx3",6,1],["1x3qkcn",6,-1],["fg5e08",6,2],["1x3qkcn",6,-1],["1x3qkcn",6,-1],["4nq5i2",7,0],["1x3qkcn",7,-1],["1pje8x8",7,1],["1x3qkcn",7,-1],["fsp1v5",7,2],["1x3qkcn",7,-1],["1x3qkcn",7,-1],["1jaoah4",8,0],["1x3qkcn",8,-1],["kzkk4f",8,1],["1x3qkcn",8,-1],["1p9m7k8",8,2],["1x3qkcn",8,-1],["1x3qkcn",8,-1],["1ksr5d8",9,0],["1x3qkcn",9,-1],["1rmn1nh",9,1],["1x3qkcn",9,-1],["1qhknjw",9,2],["1x3qkcn",9,-1],["1x3qkcn",9,-1],["t35skk",10,0],["1x3qkcn",10,-1],["1at3fj",10,1],["1x3qkcn",10,-1],["kuc9ka",10,2],["1x3qkcn",10,-1],["1x3qkcn",10,-1],["1lxyam8",11,0],["1x3qkcn",11,-1],["aipjsg",11,1],["1x3qkcn",11,-1],["129ao6m",11,2],["1x3qkcn",11,-1],["1x3qkcn",11,-1],["bp80c5",12,0],["1x3qkcn",12,-1],["689f1n",12,1],["1x3qkcn",12,-1],["1vg81l3",12,2],["1x3qkcn",12,-1],["1x3qkcn",12,-1]];
+const bOldH6=[["1ogeuve","m3puk9",1,0],["10awtnx","1b75z92",1,1],["1jp50hm","12s1hc4",1,2],["ayfs18","m3puk9",2,0],["s40ja7","1b75z92",2,1],["1pldx2k","12s1hc4",2,2],["1cliygm","m3puk9",3,0],["zq7li0","1b75z92",3,1],["gfhfjg","12s1hc4",3,2],["8tpsa","m3puk9",4,0],["xfmwcf","1b75z92",4,1],["5mnvhq","12s1hc4",4,2],["1cch7ys","mrwal4",5,0],["ot4r4","nvo6r6",5,1],["miuma4","18y4ry5",5,2],["1jktqjy","mrwal4",6,0],["1y7k3v","nvo6r6",6,1],["16lyh0m","18y4ry5",6,2],["15owq5b","mrwal4",7,0],["1rr4r0l","nvo6r6",7,1],["mmcnzv","18y4ry5",7,2],["1pkdyqz","mrwal4",8,0],["1ite8cx","nvo6r6",8,1],["5fm4ty","18y4ry5",8,2],["1tqrirm","p16lw1",9,0],["9cw56j","w64wc2",9,1],["12m4fna","w8of4h",9,2],["e1oj36","p16lw1",10,0],["1jf765y","w64wc2",10,1],["znztq8","w8of4h",10,2],["g0fha1","p16lw1",11,0],["hhcmk9","w64wc2",11,1],["2lzlj8","w8of4h",11,2],["awybvb","96dbab",12,0],["1qeqps5","1e25up5",12,1],["1tnaokp","mw56l4",12,2]];
 /* ===== 12 haftalık program: uygulama katmanı ===== */
 BASE.push(
  {id:'Step_Up',n:'Step-up (basamağa çıkış)',g:'Bacak',t:'w',h:'Diz hizasında bir kutuya tüm ayağınla bas, topuktan iterek çık, kontrollü in. Gövde dik. Her bacak ayrı sayılır.'},
@@ -417,8 +417,20 @@ function bMig(){const P=S.p12;if(!P||!Array.isArray(P.days)||P.days.length!=84)r
    if(q){n++;return q[2]<0?bClone(bREST):bSess(q[1],q[2])}if(x&&x.k!='dinlenme')k++;bUpDay(x);return x});
   P.mig={d:iso(new Date()),from:v,kept:k,moved:n,seen:0}}
  (P.tpl||[]).forEach(bUpDay);P.v=6}
-if(!S.p12||!Array.isArray(S.p12.days)||S.p12.days.length!=84){S.p12={v:6,start:bNextMon(),days:bDefPlan(),set:{...bSetDef},tpl:[],rides:[],tests:[]};save()}
-else if((S.p12.v||1)<6){bMig();save()}
+
+/* göç v6 -> v7 (salon: temel hareketler, itiş / çekiş / tüm vücut): v6 varsayılanıyla aynı günler v7 planına geçer;
+   elle düzenlenmiş günlerde salon hareketleri v6 varsayılanıyla aynıysa (kg vb. girilmiş olsa da) salon bölümü yenisiyle değişir, bisiklet adımları ve elle yapılanlar korunur. */
+function bMig7(){const P=S.p12;if(!P||!Array.isArray(P.days)||P.days.length!=84||(P.v||1)>=7)return;
+ try{localStorage.setItem('antrenman-p12-v6-yedek',JSON.stringify(P.days))}catch(e){}
+ const OLD={A:'Salon A: bacak + core',C:'Salon C: tek bacak, kalça + core',B:'Salon B: üst gövde + core'};let n=0,g=0,k=0;
+ P.days=P.days.map((x,i)=>{if(!x||x.k=='dinlenme')return x;const w=(i/7|0)+1,h=bHash(JSON.stringify(x)),c=bOldH6.filter(q=>q[0]===h),q=c.find(q=>q[2]==w)||c[0];
+  if(q){n++;return bSess(q[2],q[3])}
+  const he=bHash(JSON.stringify((x.ex||[]).map(e=>e&&e.id))),e=bOldH6.filter(q=>q[1]===he),qe=e.find(q=>q[2]==w)||e[0];
+  if(qe){const ok='ACB'[qe[3]],yk='ICT'[qe[3]];x.ex=bGym(qe[2],yk);if(x.t)x.t=String(x.t).split(OLD[ok]).join(bGymAd[yk]);if(x.not)x.not=String(x.not).split(OLD[ok]).join(bGymAd[yk]);g++;return x}
+  k++;return x});
+ P.mig={d:iso(new Date()),from:6,kept:k,moved:n,gym:g,seen:0};P.v=7}
+if(!S.p12||!Array.isArray(S.p12.days)||S.p12.days.length!=84){S.p12={v:7,start:bNextMon(),days:bDefPlan(),set:{...bSetDef},tpl:[],rides:[],tests:[]};save()}
+else if((S.p12.v||1)<7){bMig();bMig7();save()}
 /* antrenman günleri değişince: başlamamış haftalarda antrenmanları yeni günlere taşı (içerik ve elle yapılan düzenlemeler korunur) */
 function bPlace(g){const P=S.p12;P.set.gunler=g;const o=bOffs().sort((a,b)=>a-b),today=iso(new Date());let n=0;
  for(let w=0;w<12;w++){const base=w*7;if(bDate(base)<=today)continue;const days=P.days.slice(base,base+7),ses=days.filter(x=>x.k!='dinlenme'),rest=days.filter(x=>x.k=='dinlenme'),out=Array(7).fill(null);
@@ -473,6 +485,7 @@ function bZoneTable(){const nb=z=>{const r=bHRr(z);return!r?'nabız yetişmez':r
 const bKind={salon:['S','Salon'],interval:['I','Interval'],kadans:['K','Kadans günü'],yokus:['Y','Yokuş'],uzun:['U','Uzun sürüş'],bisiklet:['B','Bisiklet (serbest)'],test:['T','Test'],dinlenme:['-','Dinlenme']};
 const bKC={salon:'#141414',interval:'#d63a17',kadans:'#1d7a4c',yokus:'#b45309',uzun:'#1f5f9e',test:'#5b2a86'};
 function bMigBox(){const m=S.p12.mig;if(!m||m.seen)return'';const g=(S.p12.set.gunler||[0,2,4]).map(i=>GUN[i]).join(', ');
+ if(m.from==6)return`<section class="done"><h2>Salon programı yenilendi</h2><p>Temel makine ve serbest ağırlık hareketleri; bölge günü yok, her hafta tüm vücut çalışır.</p><p>1. gün itiş: leg press, chest press, shoulder press, leg extension, triceps pushdown, plank.<br>2. gün çekiş: Romanian deadlift, lat pulldown, kablo row, leg curl, kablo curl, dead bug.<br>3. gün tüm vücut: goblet squat, dumbbell bench press, tek kol row, kalça köprüsü / hip thrust, face pull, yan plank.</p><p>${m.moved+(m.gym||0)} günün salon bölümü yenilendi${m.kept?`; salon hareketlerini elle değiştirdiğin ${m.kept} gün korundu`:''}. Bisiklet antrenmanları, kayıtların ve testlerin aynen duruyor; eski plan yedek olarak saklandı.</p><button data-migok="1">Tamam</button></section>`;
  if(m.from==5)return`<section class="done"><h2>Program güncellendi</h2><p>Her bölümde artık pozisyon, direnç (1-10) ve kadans yazıyor; adımlar literatürdeki adlarıyla (İngilizce karşılığıyla) görünüyor. Bölgeler Suunto nabız bölgelerin oldu (Z1 ${bLim()[0]} altı ... Z5 ${bLim()[3]} üstü); Ayarlar'dan değiştirebilirsin. Interval arası dinlenmeler nabız şartlı: en az süre dolunca saatinde nabız ${bLim()[0]} altındaysa Hazırım'a basarsın.</p><p>${m.moved?`Değiştirmediğin ${m.moved} gün yeni plana geçti. `:''}${m.kept?`Elle düzenlediğin ${m.kept} gün korundu; yalnız adım adları yeni terimlere çevrildi. `:''}Kayıtların, sürüşlerin, testlerin ve salon setlerin aynen duruyor; eski plan yedek olarak saklandı.</p><button data-migok="1">Tamam</button></section>`;
  return`<section class="done"><h2>Program haftada 3 güne geçirildi</h2><p>Antrenman günleri: ${g}. Diğer günler dinlenme. Her antrenman günü önce bisiklet, sonra salon. Bisiklet türleri önceden belirlendi: 1. gün interval ya da yokuş (haftalar arası dönüşümlü), 2. gün kadans günü (yüksek kadans drili), 3. gün uzun sürüş. Günleri Ayarlar'dan değiştirebilirsin. Kayıtların, sürüşlerin ve testlerin korundu; eski plan yedek olarak saklandı.</p><button data-migok="1">Tamam</button></section>`}
 function bDone(i){const x=S.p12.days[i],d=bDate(i),L=S.log[d];if(S.p12.rides.some(r=>r.pk===i))return true;if(!L)return false;return x.ex.some(e=>has(e.id,L.d[e.id]))||x.steps.length>0&&['Bicycling','Bicycling_Stationary'].some(k=>L.d[k]&&has(k,L.d[k]))}
